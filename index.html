@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EarthTimeline — human history on a globe</title>
+    <meta
+      name="description"
+      content="Explore the history of human civilization on an interactive globe: a timeline of key events, places and eras. Open source."
+    />
+    <meta property="og:title" content="EarthTimeline" />
+    <meta property="og:description" content="Twelve thousand years of human history, on a globe you can turn." />
+    <meta property="og:image" content="social-card.jpg" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+    <header class="top">
+      <div>
+        <h1 data-i18n="title">EarthTimeline</h1>
+        <p class="tagline" data-i18n="tagline"></p>
+      </div>
+      <button id="lang" type="button" class="lang" data-i18n="langSwitch" data-i18n-attr="aria-label:langLabel"></button>
+    </header>
+    <p class="notice" role="note" id="notice"></p>
+
+    <main id="main" class="layout">
+      <section class="card globe-card" aria-labelledby="s-globe">
+        <h2 id="s-globe" data-i18n="globe"></h2>
+        <p class="help" data-i18n="globeHelp"></p>
+        <canvas id="globe" width="560" height="560" tabindex="0" role="img"></canvas>
+        <div class="timebar">
+          <p class="era" id="era"></p>
+          <label class="year-row"
+            ><span data-i18n="year"></span> <output id="year-out" for="year"></output>
+            <input id="year" type="range" min="0" max="1000" step="1"
+          /></label>
+          <div class="actions">
+            <button id="prev" type="button" data-i18n="prev"></button>
+            <button id="play" type="button" class="primary" data-i18n="play"></button>
+            <button id="next" type="button" data-i18n="next"></button>
+            <button id="share" type="button" data-i18n="copyLink"></button>
+          </div>
+          <p id="count" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <div class="side">
+        <section class="card" aria-labelledby="s-details">
+          <h2 id="s-details" data-i18n="details"></h2>
+          <div id="details" aria-live="polite"></div>
+        </section>
+
+        <section class="card" aria-labelledby="s-filters">
+          <h2 id="s-filters" data-i18n="filters"></h2>
+          <div id="cats" class="cats"></div>
+          <label class="search"><span data-i18n="search"></span> <input id="q" type="search" autocomplete="off" /></label>
+        </section>
+
+        <section class="card" aria-labelledby="s-list">
+          <h2 id="s-list" data-i18n="list"></h2>
+          <ol id="list" class="events"></ol>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="onboard" aria-labelledby="onboard-title">
+      <h2 id="onboard-title" data-i18n="onboardTitle"></h2>
+      <p data-i18n="onboardBody"></p>
+      <form method="dialog"><button type="submit" class="primary" data-i18n="onboardClose"></button></form>
+    </dialog>
+
+    <footer class="foot">
+      <p>MIT · <a href="https://github.com/evo-dev-solutions/earth-timeline">GitHub</a> · Evo Dev Solutions</p>
+    </footer>
+    <script type="module" src="assets/app.js"></script>
+  </body>
+</html>
