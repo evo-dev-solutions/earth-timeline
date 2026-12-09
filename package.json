@@ -9,7 +9,7 @@
     "type": "git",
     "url": "https://github.com/evo-dev-solutions/earth-timeline.git"
   },
-  "homepage": "https://evo-dev-solutions.netlify.app/earth-timeline/",
+  "homepage": "https://evo-dev-solutions.github.io/earth-timeline/",
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs --watch",

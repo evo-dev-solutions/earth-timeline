@@ -9,7 +9,7 @@
 
 > A curated selection of 48 events, not a complete history. Dates marked “c.” are estimates, and the coastlines are hand-drawn sketches for orientation, not a map.
 
-Live demo: <https://evo-dev-solutions.netlify.app/earth-timeline/> (English by default, French via the **FR** button or `?lang=fr`).
+Live demo: <https://evo-dev-solutions.github.io/earth-timeline/> (English by default, French via the **FR** button or `?lang=fr`).
 
 ![EarthTimeline in English](docs/screenshots/desktop.png)
 

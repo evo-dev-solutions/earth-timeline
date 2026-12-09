@@ -8,11 +8,11 @@ EarthTimeline: twelve thousand years of human history on a globe you can turn, f
 
 ## Short post (English)
 
-I built EarthTimeline, an open-source page that puts human history on a globe. Drag the year slider or press Play and watch 48 events light up where they happened, from 9500 BCE to the 1990s. Live: https://evo-dev-solutions.netlify.app/earth-timeline/ Code: https://github.com/evo-dev-solutions/earth-timeline
+I built EarthTimeline, an open-source page that puts human history on a globe. Drag the year slider or press Play and watch 48 events light up where they happened, from 9500 BCE to the 1990s. Live: https://evo-dev-solutions.github.io/earth-timeline/ Code: https://github.com/evo-dev-solutions/earth-timeline
 
 ## Short post (French)
 
-J'ai publié EarthTimeline, une page open source qui place l'histoire humaine sur un globe. Faites glisser le curseur des années ou appuyez sur Lecture : 48 événements s'allument là où ils se sont produits, de 9500 av. J.-C. aux années 1990. En ligne : https://evo-dev-solutions.netlify.app/earth-timeline/ Code : https://github.com/evo-dev-solutions/earth-timeline
+J'ai publié EarthTimeline, une page open source qui place l'histoire humaine sur un globe. Faites glisser le curseur des années ou appuyez sur Lecture : 48 événements s'allument là où ils se sont produits, de 9500 av. J.-C. aux années 1990. En ligne : https://evo-dev-solutions.github.io/earth-timeline/ Code : https://github.com/evo-dev-solutions/earth-timeline
 
 ## Talking points
 
