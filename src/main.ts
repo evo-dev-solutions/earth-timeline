@@ -1,5 +1,5 @@
 // Interface: globe, year slider, playback, filters, event list and details. State is mirrored in the URL (?year=&event=).
-import { applyStatic, detectLang, lang, onLang, pick, setLang, t } from './i18n';
+import { LANG_NAMES, LANGS, applyStatic, detectLang, isLang, lang, onLang, pick, setLang, t } from './i18n';
 import { CATEGORIES, EVENTS, type Category, type HistEvent } from './events';
 import { distanceKm, dragView, lerpView, wrapLon, clampLat, type View } from './geo';
 import { CATEGORY_COLORS, drawGlobe, hitTest, type Marker } from './globe';
@@ -236,6 +236,8 @@ function renderCats(): void {
 function syncUrl(): void {
   const p = new URLSearchParams(location.search);
   p.set('year', String(state.year));
+  if (lang() === 'en') p.delete('lang');
+  else p.set('lang', lang());
   if (state.selected) p.set('event', state.selected.id);
   else p.delete('event');
   history.replaceState(null, '', `${location.pathname}?${p.toString()}`);
@@ -283,7 +285,22 @@ function bind(): void {
     renderList();
     schedule();
   });
-  $('lang').addEventListener('click', () => setLang(lang() === 'en' ? 'fr' : 'en'));
+  const langSelect = $<HTMLSelectElement>('lang');
+  langSelect.replaceChildren(
+    ...LANGS.map((l) => {
+      const o = document.createElement('option');
+      o.value = l;
+      o.lang = l;
+      o.textContent = LANG_NAMES[l];
+      return o;
+    }),
+  );
+  langSelect.value = lang();
+  langSelect.addEventListener('change', () => {
+    if (!isLang(langSelect.value)) return;
+    setLang(langSelect.value);
+    syncUrl();
+  });
   onLang(renderAll);
 
   let drag: { x: number; y: number; moved: boolean } | null = null;

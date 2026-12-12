@@ -46,11 +46,13 @@ main,
 }
 .skip {
   position: absolute;
-  left: -999px;
+  inset-inline-start: 1rem;
+  top: 1rem;
+  /* Hidden above the page until focused: a sideways offset would make right-to-left pages scroll. */
+  transform: translateY(-300%);
 }
 .skip:focus {
-  left: 1rem;
-  top: 1rem;
+  transform: none;
   background: var(--card);
   padding: 0.4rem 0.7rem;
 }
@@ -411,4 +413,12 @@ a {
   .layout {
     grid-template-columns: 1fr;
   }
+}
+
+/* The language menu shows the chosen name only: long names in the list must not widen the header. */
+select.lang {
+  flex: none;
+  width: auto;
+  max-width: 8.5rem;
+  align-self: flex-start;
 }
