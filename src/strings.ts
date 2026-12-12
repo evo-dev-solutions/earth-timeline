@@ -1,4 +1,6 @@
-export const DICTS: Record<'en' | 'fr', Record<string, string>> = {
+import { LOCALES, type ExtraLang } from './locales';
+
+const BASE: Record<'en' | 'fr', Record<string, string>> = {
   en: {
     title: 'EarthTimeline',
     tagline: 'Twelve thousand years of human history, on a globe you can turn.',
@@ -39,6 +41,9 @@ export const DICTS: Record<'en' | 'fr', Record<string, string>> = {
     onboardBody:
       'Move the year slider or press Play. Events appear on the globe as time passes; the most recent ones glow brightest. Use Previous and Next to jump from event to event.',
     onboardClose: 'Start exploring',
+    yearBCE: '{y} BCE',
+    yearCE: '{y} CE',
+    approx: 'c. {s}',
   },
   fr: {
     title: 'EarthTimeline',
@@ -80,5 +85,13 @@ export const DICTS: Record<'en' | 'fr', Record<string, string>> = {
     onboardBody:
       'Déplacez le curseur des années ou appuyez sur Lecture. Les événements apparaissent sur le globe au fil du temps ; les plus récents brillent le plus. Précédent et Suivant sautent d’un événement à l’autre.',
     onboardClose: 'Commencer',
+    yearBCE: '{y} av. J.-C.',
+    yearCE: '{y} apr. J.-C.',
+    approx: 'v. {s}',
   },
+};
+
+export const DICTS: Record<'en' | 'fr' | ExtraLang, Record<string, string>> = {
+  ...BASE,
+  ...(Object.fromEntries(Object.entries(LOCALES).map(([l, loc]) => [l, loc.ui])) as Record<ExtraLang, Record<string, string>>),
 };

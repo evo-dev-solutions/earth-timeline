@@ -1,7 +1,27 @@
-// English is the default. French is available with ?lang=fr, from the switch, or from the saved choice.
+// English is the default. Eleven more languages come from ?lang=, from the language menu, or from the saved choice.
 import { DICTS } from './strings';
 
-export type Lang = 'en' | 'fr';
+/** Same twelve languages as the EvoDev Solutions website. */
+export const LANGS = ['en', 'fr', 'es', 'es-419', 'pt', 'it', 'de', 'sv', 'no', 'ar', 'ja', 'zh'] as const;
+export type Lang = (typeof LANGS)[number];
+
+/** Each language named in itself, for the language menu. */
+export const LANG_NAMES: Readonly<Record<Lang, string>> = {
+  en: 'English',
+  fr: 'Français',
+  es: 'Español',
+  'es-419': 'Español (Latinoamérica)',
+  pt: 'Português',
+  it: 'Italiano',
+  de: 'Deutsch',
+  sv: 'Svenska',
+  no: 'Norsk',
+  ar: 'العربية',
+  ja: '日本語',
+  zh: '中文',
+};
+
+export const isLang = (v: unknown): v is Lang => typeof v === 'string' && (LANGS as readonly string[]).includes(v);
 
 const KEY = 'earth-timeline:lang';
 let current: Lang = 'en';
@@ -17,8 +37,8 @@ function safeGet(): string | null {
 
 export function detectLang(search = location.search, stored = safeGet()): Lang {
   const q = new URLSearchParams(search).get('lang');
-  if (q === 'fr' || q === 'en') return q;
-  if (stored === 'fr' || stored === 'en') return stored;
+  if (isLang(q)) return q;
+  if (isLang(stored)) return stored;
   return 'en';
 }
 
@@ -30,6 +50,7 @@ export function setLang(l: Lang): void {
     // storage may be blocked; the choice then lasts for this page only
   }
   document.documentElement.lang = l;
+  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
   listeners.forEach((fn) => fn());
 }
 
@@ -47,9 +68,9 @@ export function t(key: string, vars: Record<string, string | number> = {}): stri
   return s;
 }
 
-/** Picks the text of the current language from a bilingual record. */
-export function pick(text: { en: string; fr: string }): string {
-  return text[current];
+/** Picks the text of the current language, English when a language lacks it. */
+export function pick(text: Readonly<Partial<Record<Lang, string>>> & { en: string }): string {
+  return text[current] ?? text.en;
 }
 
 /** Translates every element with data-i18n (text) and data-i18n-attr="attr:key;attr:key" (attributes). */

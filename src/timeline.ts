@@ -1,6 +1,7 @@
 // Time scale, year formatting, filtering and navigation between events.
 import type { Category, HistEvent } from './events';
 import type { Lang } from './i18n';
+import { DICTS } from './strings';
 
 export const MIN_YEAR = -10000;
 export const MAX_YEAR = 2025;
@@ -35,12 +36,11 @@ export function yearToSlider(year: number): number {
   return SLIDER_MAX;
 }
 
-/** Years without digit grouping: "3200 BCE", "622 CE" / "3200 av. J.-C.", "622 apr. J.-C."; "c." / "v." for approximate dates. */
+/** Years without digit grouping, in each language's own form: "3200 BCE", "v. 3200 av. J.-C.", "公元前3200年", "紀元前3200年頃". */
 export function formatYear(year: number, lang: Lang, approx = false): string {
-  const n = String(Math.abs(year));
-  const era = year < 0 ? (lang === 'fr' ? 'av. J.-C.' : 'BCE') : lang === 'fr' ? 'apr. J.-C.' : 'CE';
-  const prefix = approx ? (lang === 'fr' ? 'v. ' : 'c. ') : '';
-  return `${prefix}${n} ${era}`;
+  const d = DICTS[lang];
+  const s = (year < 0 ? d['yearBCE']! : d['yearCE']!).replace('{y}', String(Math.abs(year)));
+  return approx ? d['approx']!.replace('{s}', s) : s;
 }
 
 /** Era label for the year, used as a heading above the slider. */
@@ -70,7 +70,7 @@ export function visibleEvents(events: readonly HistEvent[], f: Filter): HistEven
   return events.filter((e) => {
     if (e.year > f.year || !f.categories.has(e.category)) return false;
     if (!q) return true;
-    const hay = fold([e.title.en, e.title.fr, e.place.en, e.place.fr].join(' '));
+    const hay = fold([...Object.values(e.title), ...Object.values(e.place)].join(' '));
     return hay.includes(q);
   });
 }

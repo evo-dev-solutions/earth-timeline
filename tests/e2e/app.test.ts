@@ -70,9 +70,10 @@ test('a shared link restores the year and the event', async () => {
   await page.close();
 });
 
-test('the French switch translates the page and persists', async () => {
+test('the language menu translates the page and persists', async () => {
   const { page } = await open('?year=1492&event=columbus');
-  await page.click('#lang');
+  assert.equal(await page.locator('#lang option').count(), 12);
+  await page.selectOption('#lang', 'fr');
   assert.equal(await page.getAttribute('html', 'lang'), 'fr');
   assert.match((await page.textContent('#details h3')) ?? '', /Colomb/);
   assert.match((await page.textContent('#year-out')) ?? '', /apr\. J\.-C\./);
@@ -80,4 +81,26 @@ test('the French switch translates the page and persists', async () => {
   await page.waitForSelector('body[data-ready="true"]');
   assert.equal(await page.getAttribute('html', 'lang'), 'fr');
   await page.close();
+});
+
+test('every language opens from ?lang=, Arabic right to left', async () => {
+  const want: Record<string, RegExp> = {
+    es: /Colón/,
+    'es-419': /Colón/,
+    pt: /Colombo/,
+    it: /Colombo/,
+    de: /Kolumbus/,
+    sv: /Columbus/,
+    no: /Columbus/,
+    ar: /كولومبوس/,
+    ja: /コロンブス/,
+    zh: /哥伦布/,
+  };
+  for (const [l, title] of Object.entries(want)) {
+    const { page } = await open(`?year=1492&event=columbus&lang=${l}`);
+    assert.equal(await page.getAttribute('html', 'lang'), l);
+    assert.equal(await page.getAttribute('html', 'dir'), l === 'ar' ? 'rtl' : 'ltr');
+    assert.match((await page.textContent('#details h3')) ?? '', title, l);
+    await page.close();
+  }
 });

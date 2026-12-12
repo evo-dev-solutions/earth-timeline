@@ -1,6 +1,12 @@
 // Curated events. Years are astronomical-style integers: negative means BCE (there is no year 0 in the data).
 // `approx` marks dates that historians give as a range or an estimate. Coordinates are the main site, rounded.
 
+import type { Lang } from './i18n';
+import { LOCALES } from './locales';
+
+/** One text per language; English and French are written below, the other languages come from `locales/`. */
+export type Localized = Partial<Record<Lang, string>> & { en: string; fr: string };
+
 export type Category = 'cities' | 'states' | 'knowledge' | 'exploration' | 'culture';
 
 export const CATEGORIES: Category[] = ['cities', 'states', 'knowledge', 'exploration', 'culture'];
@@ -12,9 +18,9 @@ export interface HistEvent {
   lat: number;
   lon: number;
   category: Category;
-  place: { en: string; fr: string };
-  title: { en: string; fr: string };
-  text: { en: string; fr: string };
+  place: Localized;
+  title: Localized;
+  text: Localized;
 }
 
 type Row = [string, number, boolean, number, number, Category, string, string, string, string, string, string];
@@ -695,6 +701,15 @@ const ROWS: Row[] = [
   ],
 ];
 
+function localized(id: string, field: 0 | 1 | 2, en: string, fr: string): Localized {
+  const out: Localized = { en, fr };
+  for (const [l, loc] of Object.entries(LOCALES)) {
+    const row = loc.ev[id];
+    if (row) out[l as Lang] = row[field];
+  }
+  return out;
+}
+
 export const EVENTS: HistEvent[] = ROWS.map(([id, year, approx, lat, lon, category, pe, pf, te, tf, xe, xf]) => ({
   id,
   year,
@@ -702,7 +717,7 @@ export const EVENTS: HistEvent[] = ROWS.map(([id, year, approx, lat, lon, catego
   lat,
   lon,
   category,
-  place: { en: pe, fr: pf },
-  title: { en: te, fr: tf },
-  text: { en: xe, fr: xf },
+  place: localized(id, 0, pe, pf),
+  title: localized(id, 1, te, tf),
+  text: localized(id, 2, xe, xf),
 })).sort((a, b) => a.year - b.year || a.id.localeCompare(b.id));

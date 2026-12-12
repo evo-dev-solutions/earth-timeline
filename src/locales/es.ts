@@ -1,0 +1,276 @@
+// Spanish: interface strings, then each event as [place, title, text]. The unit tests check every key and every event.
+import type { Locale } from './types';
+
+const locale: Locale = {
+  ui: {
+    title: 'EarthTimeline',
+    tagline: 'Doce mil años de historia humana, en un globo que puedes girar.',
+    notice:
+      'Una selección de {n} acontecimientos, no una historia completa. Las fechas marcadas con «h.» son estimaciones. Las costas son bocetos simplificados para orientarse.',
+    langSwitch: 'ES',
+    langLabel: 'Idioma',
+    skip: 'Ir al contenido',
+    globe: 'Globo',
+    globeHelp: 'Arrastra o usa las flechas para girar el globo. Haz clic en un punto para leer el acontecimiento.',
+    globeLabel: 'Globo con {n} acontecimientos hasta {year}',
+    year: 'Año',
+    play: 'Reproducir',
+    pause: 'Pausa',
+    prev: 'Acontecimiento anterior',
+    next: 'Acontecimiento siguiente',
+    shown: '{n} acontecimientos visibles',
+    details: 'Acontecimiento',
+    noSelection: 'Elige un acontecimiento en el globo o en la lista.',
+    distance: 'A {km} km del acontecimiento anterior',
+    filters: 'Filtros',
+    search: 'Buscar acontecimientos o lugares',
+    list: 'Acontecimientos hasta este año',
+    listEmpty: 'Ningún acontecimiento coincide todavía con estos filtros.',
+    cat_cities: 'Ciudades',
+    cat_states: 'Estados y política',
+    cat_knowledge: 'Ciencia y escritura',
+    cat_exploration: 'Exploración',
+    cat_culture: 'Cultura y creencias',
+    eraPrehistory: 'Prehistoria y Neolítico',
+    eraAncient: 'Antigüedad',
+    eraMedieval: 'Edad Media',
+    eraEarlyModern: 'Edad Moderna',
+    eraModern: 'Época contemporánea',
+    copyLink: 'Copiar el enlace de esta vista',
+    copied: 'Enlace copiado.',
+    onboardTitle: 'Bienvenido a EarthTimeline',
+    onboardBody:
+      'Mueve el control de los años o pulsa Reproducir. Los acontecimientos aparecen en el globo con el paso del tiempo; los más recientes brillan más. Anterior y Siguiente saltan de un acontecimiento a otro.',
+    onboardClose: 'Empezar',
+    yearBCE: '{y} a. C.',
+    yearCE: '{y} d. C.',
+    approx: 'h. {s}',
+  },
+  ev: {
+    'gobekli-tepe': [
+      'Göbekli Tepe, Anatolia',
+      'Se construye Göbekli Tepe',
+      'Cazadores-recolectores levantan pilares de piedra tallada, uno de los sitios monumentales más antiguos que se conocen.',
+    ],
+    catalhoyuk: [
+      'Çatalhöyük, Anatolia',
+      'Çatalhöyük, una aldea neolítica',
+      'Miles de personas viven en casas de adobe apiñadas, a las que se entra por el techo.',
+    ],
+    'uruk-writing': [
+      'Uruk, Mesopotamia',
+      'La escritura aparece en Uruk',
+      'Tablillas de arcilla registran bienes y trabajo: los primeros pasos de la escritura cuneiforme.',
+    ],
+    'egypt-unified': [
+      'Menfis, Egipto',
+      'Se unen el Alto y el Bajo Egipto',
+      'La primera dinastía gobierna el valle del Nilo desde Menfis.',
+    ],
+    stonehenge: [
+      'Stonehenge, Gran Bretaña',
+      'Comienza Stonehenge',
+      'Un foso circular y un terraplén inician un monumento remodelado durante más de mil años.',
+    ],
+    caral: [
+      'Caral, Perú',
+      'Caral, una ciudad de los Andes',
+      'Sus montículos y plazas hacen de Caral una de las ciudades más antiguas de América.',
+    ],
+    giza: [
+      'Guiza, Egipto',
+      'La Gran Pirámide de Guiza',
+      'Construida para el faraón Keops, fue durante milenios la estructura humana más alta.',
+    ],
+    'mohenjo-daro': [
+      'Mohenjo-daro, valle del Indo',
+      'Esplendor de Mohenjo-daro',
+      'Una ciudad planificada con calles en cuadrícula, desagües y un gran baño.',
+    ],
+    hammurabi: [
+      'Babilonia, Mesopotamia',
+      'El Código de Hammurabi',
+      'Un rey de Babilonia manda grabar casi 300 leyes en una estela de piedra.',
+    ],
+    'oracle-bones': [
+      'Anyang, China',
+      'La escritura de los huesos oraculares',
+      'Los adivinos Shang graban preguntas en huesos y caparazones: la escritura china más antigua hallada.',
+    ],
+    olympia: [
+      'Olimpia, Grecia',
+      'Primeros Juegos Olímpicos registrados',
+      'La tradición griega sitúa en este año la primera lista de vencedores olímpicos.',
+    ],
+    'athens-democracy': [
+      'Atenas, Grecia',
+      'La democracia en Atenas',
+      'Las reformas de Clístenes dan el poder político a la asamblea de los ciudadanos.',
+    ],
+    qin: [
+      'Xianyang, China',
+      'Qin unifica China',
+      'El primer emperador unifica la escritura, los pesos, las medidas y la moneda.',
+    ],
+    augustus: [
+      'Roma, Italia',
+      'Comienza el Imperio romano',
+      'Octavio toma el título de Augusto; la República se convierte en imperio.',
+    ],
+    paper: [
+      'Luoyang, China',
+      'Cai Lun presenta el papel',
+      'Un funcionario de la corte presenta al emperador Han un método mejorado para fabricar papel.',
+    ],
+    tikal: [
+      'Tikal, Guatemala',
+      'Auge de las ciudades mayas clásicas',
+      'Tikal y otras ciudades levantan templos y registran fechas en el calendario de Cuenta Larga.',
+    ],
+    hijra: ['Medina, Arabia', 'La Hégira', 'Mahoma y sus seguidores pasan de La Meca a Medina; año uno del calendario islámico.'],
+    'house-of-wisdom': [
+      'Bagdad, Irak',
+      'Los sabios se reúnen en Bagdad',
+      'Traductores y sabios trabajan sobre textos griegos, persas e indios; al-Juarismi escribe sobre álgebra.',
+    ],
+    vinland: [
+      'L’Anse aux Meadows, Terranova',
+      'Los nórdicos llegan a América del Norte',
+      'Un campamento nórdico de corta vida es el primer sitio europeo conocido en América.',
+    ],
+    mongols: [
+      'Estepa mongola',
+      'Gengis Kan une a los mongoles',
+      'Empieza a formarse el mayor imperio terrestre continuo de la historia.',
+    ],
+    aotearoa: [
+      'Aotearoa Nueva Zelanda',
+      'Los polinesios se asientan en Aotearoa',
+      'Canoas de travesía alcanzan la última gran tierra poblada por los seres humanos.',
+    ],
+    'great-zimbabwe': [
+      'Gran Zimbabue',
+      'Apogeo del Gran Zimbabue',
+      'Muros de piedra seca rodean la capital de un estado comercial ligado al océano Índico.',
+    ],
+    'mansa-musa': [
+      'Tombuctú, Malí',
+      'La peregrinación de Mansa Musa',
+      'El soberano de Malí viaja a La Meca; Tombuctú crece como centro del saber.',
+    ],
+    tenochtitlan: [
+      'Tenochtitlan, México',
+      'Fundación de Tenochtitlan',
+      'Los mexicas construyen su capital en una isla del lago de Texcoco.',
+    ],
+    'black-death': [
+      'Mesina, Sicilia',
+      'La peste negra llega a Europa',
+      'La peste llega en barco; en pocos años mata a un tercio o más de la población europea.',
+    ],
+    'zheng-he': [
+      'Nankín, China',
+      'Primer viaje de Zheng He',
+      'Una flota del tesoro Ming zarpa hacia el océano Índico; le siguen seis viajes más.',
+    ],
+    pachacuti: [
+      'Cuzco, Perú',
+      'El Imperio inca se expande',
+      'Con Pachacútec, Cuzco se convierte en la capital de un imperio a lo largo de los Andes.',
+    ],
+    gutenberg: [
+      'Maguncia, Alemania',
+      'La imprenta de tipos móviles',
+      'La prensa de Gutenberg hace que producir libros en Europa sea más rápido y barato.',
+    ],
+    columbus: [
+      'Bahamas',
+      'Colón llega al Caribe',
+      'Comienza un contacto duradero entre Europa y América, con efectos devastadores para los pueblos indígenas.',
+    ],
+    'da-gama': [
+      'Calicut, India',
+      'Vasco da Gama llega a la India',
+      'Se abre una ruta marítima de Europa a la India rodeando África.',
+    ],
+    circumnavigation: [
+      'Sanlúcar de Barrameda, España',
+      'Primera vuelta al mundo',
+      'La expedición dirigida por Magallanes, y luego por Elcano, regresa tras tres años en el mar.',
+    ],
+    copernicus: [
+      'Frombork, Polonia',
+      'Copérnico sitúa el Sol en el centro',
+      'Su libro describe los planetas, la Tierra incluida, girando alrededor del Sol.',
+    ],
+    newton: [
+      'Londres, Inglaterra',
+      'Los Principia de Newton',
+      'Se publican las leyes del movimiento y la gravitación universal.',
+    ],
+    watt: [
+      'Glasgow, Escocia',
+      'La patente de la máquina de vapor de Watt',
+      'Un condensador separado hace mucho más eficientes las máquinas de vapor e impulsa la industrialización.',
+    ],
+    'us-independence': [
+      'Filadelfia, EE. UU.',
+      'Declaración de Independencia de EE. UU.',
+      'Trece colonias británicas se declaran estados independientes.',
+    ],
+    'french-revolution': [
+      'París, Francia',
+      'La Revolución francesa',
+      'Cae la Bastilla; sigue la Declaración de los Derechos del Hombre y del Ciudadano.',
+    ],
+    haiti: [
+      'Gonaïves, Haití',
+      'Haití proclama su independencia',
+      'El primer estado fundado tras una revuelta victoriosa de personas esclavizadas.',
+    ],
+    meiji: ['Tokio, Japón', 'La Restauración Meiji', 'El poder imperial vuelve a Japón, seguido de una rápida modernización.'],
+    suez: [
+      'Canal de Suez, Egipto',
+      'Se abre el canal de Suez',
+      'Los barcos pueden pasar del Mediterráneo al mar Rojo sin rodear África.',
+    ],
+    wright: [
+      'Kitty Hawk, EE. UU.',
+      'Primer vuelo propulsado',
+      'Los hermanos Wright vuelan 12 segundos en un avión propulsado y controlado.',
+    ],
+    ww1: [
+      'Sarajevo, Bosnia',
+      'Comienza la Primera Guerra Mundial',
+      'Un asesinato en Sarajevo desencadena una guerra entre las grandes potencias.',
+    ],
+    un: [
+      'San Francisco, EE. UU.',
+      'Se funda la ONU',
+      'Cincuenta países firman la Carta de las Naciones Unidas tras la Segunda Guerra Mundial.',
+    ],
+    india: [
+      'Nueva Delhi, India',
+      'La India se independiza',
+      'Termina el dominio británico; la India y Pakistán se convierten en estados separados.',
+    ],
+    sputnik: ['Baikonur, Kazajistán', 'El Sputnik 1 en órbita', 'El primer satélite artificial inaugura la era espacial.'],
+    apollo11: [
+      'Cabo Cañaveral, EE. UU.',
+      'El Apolo 11 se posa en la Luna',
+      'Lanzada desde Florida, la tripulación realiza el primer alunizaje tripulado.',
+    ],
+    'berlin-wall': ['Berlín, Alemania', 'Cae el Muro de Berlín', 'Se abre la frontera; Alemania se reunifica al año siguiente.'],
+    www: [
+      'CERN, cerca de Ginebra',
+      'Se propone la World Wide Web',
+      'Tim Berners-Lee propone un sistema de hipertexto que se convertirá en la Web.',
+    ],
+    mandela: [
+      'Pretoria, Sudáfrica',
+      'Fin del apartheid en Sudáfrica',
+      'Nelson Mandela llega a la presidencia tras las primeras elecciones abiertas a todos.',
+    ],
+  },
+};
+export default locale;

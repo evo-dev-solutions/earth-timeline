@@ -1,3 +1,5 @@
+import { LANGS } from '../../src/i18n';
+import { DICTS } from '../../src/strings';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CATEGORIES, EVENTS } from '../../src/events';
@@ -44,6 +46,9 @@ test('years are formatted in English and French with eras', () => {
   assert.equal(formatYear(1492, 'en'), '1492 CE');
   assert.equal(formatYear(622, 'fr'), '622 apr. J.-C.');
   assert.equal(formatYear(250, 'en', true), 'c. 250 CE');
+  assert.equal(formatYear(-221, 'zh'), '公元前221年');
+  assert.equal(formatYear(-3200, 'ja', true), '紀元前3200年頃');
+  assert.equal(formatYear(1492, 'de'), '1492 n. Chr.');
 });
 
 test('era labels follow the year', () => {
@@ -91,4 +96,16 @@ test('markers fade with age and future events are invisible', () => {
   assert.equal(markerAlpha(2000, 1900), 0);
   assert.equal(markerAlpha(1969, 1969), 1);
   assert.ok(markerAlpha(-9500, 2025) >= 0.25 && markerAlpha(-9500, 2025) < 0.5);
+});
+
+test('every language has every interface string and every event, none left in English', () => {
+  for (const l of LANGS) {
+    for (const k of Object.keys(DICTS.en)) assert.ok(DICTS[l][k], `${l}: ${k}`);
+    for (const e of EVENTS) {
+      for (const f of ['place', 'title', 'text'] as const) {
+        assert.ok(e[f][l], `${l}: ${e.id} ${f}`);
+        if (l !== 'en' && f === 'text') assert.notEqual(e[f][l], e[f].en, `${l}: ${e.id} text is English`);
+      }
+    }
+  }
 });

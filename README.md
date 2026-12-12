@@ -9,7 +9,7 @@
 
 > A curated selection of 48 events, not a complete history. Dates marked “c.” are estimates, and the coastlines are hand-drawn sketches for orientation, not a map.
 
-Live demo: <https://evo-dev-solutions.github.io/earth-timeline/> (English by default, French via the **FR** button or `?lang=fr`).
+Live demo: <https://evo-dev-solutions.github.io/earth-timeline/> (English by default; 11 more languages from the language menu or `?lang=`: fr, es, es-419, pt, it, de, sv, no, ar, ja, zh).
 
 ![EarthTimeline in English](docs/screenshots/desktop.png)
 
@@ -20,7 +20,7 @@ Live demo: <https://evo-dev-solutions.github.io/earth-timeline/> (English by def
 - **Travel through time** with a slider from 10,000 BCE to today. Recent centuries get more room than the deep past.
 - **Play** the timeline and watch events appear; the most recent glow brightest.
 - **Turn the globe** by dragging or with the arrow keys; selecting an event rotates the globe to it.
-- **Filter** by theme (cities, states, science, exploration, culture) and **search** in English or French, accents optional.
+- **Filter** by theme (cities, states, science, exploration, culture) and **search** in any of the 12 languages, accents optional.
 - **Jump** from event to event and see the distance from the previous one.
 - **Share** a view: the year and the selected event live in the URL (`?year=1492&event=columbus`).
 
